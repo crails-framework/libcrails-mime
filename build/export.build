@@ -1,0 +1,6 @@
+$out_root/
+{
+  include libcrails-mime/
+}
+
+export $out_root/libcrails-mime/$import.target
