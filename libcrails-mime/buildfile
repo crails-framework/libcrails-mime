@@ -1,0 +1,42 @@
+import intf_libs += libcrails-semantics%lib{crails-semantics}
+# Boost.Algorithm is header-only: with alt_build2_imports, it is expected to come from the system
+if ($config.libcrails_mime.alt_build2_imports)
+  libs = libboost-algorithm%lib{boost_algorithm}
+else
+  import intf_libs += libboost-algorithm%lib{boost_algorithm}
+
+# iconv(3) is part of the C library on glibc, musl and most BSDs: with alt_build2_imports, the system one is used.
+if ($config.libcrails_mime.with_iconv == true && $config.libcrails_mime.alt_build2_imports != true)
+  import impl_libs += libiconv%lib{iconv}
+
+lib{crails-mime}: {hxx ixx txx cxx}{**} $impl_libs $intf_libs
+
+hxx{export}@./: cxx.importable = false
+
+cxx.poptions =+ "-I$out_root" "-I$src_root"
+
+if ($config.libcrails_mime.with_iconv == true)
+  cxx.poptions += -DCRAILS_HAS_ICONV
+
+{hbmia obja}{*}: cxx.poptions += -DLIBCRAILS_MIME_STATIC_BUILD
+{hbmis objs}{*}: cxx.poptions += -DLIBCRAILS_MIME_SHARED_BUILD
+
+lib{crails-mime}:
+{
+  cxx.export.poptions = "-I$out_root/libcrails-mime/" "-I$src_root/libcrails-mime/"
+  cxx.export.libs = $intf_libs
+}
+
+liba{crails-mime}: cxx.export.poptions += -DLIBCRAILS_MIME_STATIC
+libs{crails-mime}: cxx.export.poptions += -DLIBCRAILS_MIME_SHARED
+
+if $version.pre_release
+  lib{crails-mime}: bin.lib.version = "-$version.project_id"
+else
+  lib{crails-mime}: bin.lib.version = "-$version.major.$version.minor"
+
+{hxx ixx txx}{*}:
+{
+  install         = include/
+  install.subdirs = true
+}

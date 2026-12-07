@@ -1,0 +1,7 @@
+project = libcrails-mime
+
+using version
+using config
+using test
+using install
+using dist

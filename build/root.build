@@ -1,0 +1,23 @@
+config [bool] config.libcrails_mime.alt_build2_imports ?= false
+config [bool] config.libcrails_mime.with_iconv ?= true # Convert charsets that are not built in (iso-8859-2, shift_jis, etc)
+
+# Uncomment to suppress warnings coming from external libraries.
+#
+#cxx.internal.scope = current
+
+cxx.std = latest
+
+using cxx
+
+hxx{*}: extension = hpp
+ixx{*}: extension = ixx
+txx{*}: extension = txx
+cxx{*}: extension = cpp
+
+# Assume headers are importable unless stated otherwise.
+#
+hxx{*}: cxx.importable = true
+
+# The test target for cross-testing (running tests under Wine, etc).
+#
+test.target = $cxx.target

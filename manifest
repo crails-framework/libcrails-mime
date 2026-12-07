@@ -1,0 +1,13 @@
+: 1
+name: libcrails-mime
+version: 2.0.0
+summary: MIME and email encoding library for the crails framework
+license: BSD-3-Clause
+description-file: README.md
+url: https://github.com/crails-framework/libcrails-mime
+email: michael@unetresgrossebite.com
+depends: * build2 >= 0.15.0
+depends: * bpkg >= 0.15.0
+depends: libcrails-semantics ^2.0.0
+depends: libboost-algorithm >= 1.74.0
+depends: libiconv ^1.17.0 ? ($config.libcrails_mime.with_iconv == true)
